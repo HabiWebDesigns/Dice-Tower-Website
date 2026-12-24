@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -12,29 +12,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Metamorphous&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/life-counter.css?v=13">
-  <link rel="stylesheet" href="css/modern-theme.css?v=19">
+  <link rel="stylesheet" href="css/modern-theme.css?v=21">
 </head>
 <body class="counter-page">
   <main class="counter-app" id="counterApp">
     <header class="counter-toolbar">
-      <a class="counter-back" href="activities.html" aria-label="Back to Just Activities">‹ <span>Activities</span></a>
+      <a class="counter-back" href="activities.html" aria-label="Back to Just Activities">â€¹ <span>Activities</span></a>
       <div class="counter-brand"><span>Dragons Trove Life Counter</span></div>
       <div class="toolbar-actions">
-        <button class="tool-button" id="fullscreenButton" type="button" aria-label="Enter fullscreen" title="Fullscreen">⛶</button>
-        <button class="tool-button" id="settingsButton" type="button" aria-label="Game settings" title="Game settings">⚙</button>
+        <button class="tool-button" id="fullscreenButton" type="button" aria-label="Enter fullscreen" title="Fullscreen">â›¶</button>
+        <button class="tool-button" id="settingsButton" type="button" aria-label="Game settings" title="Game settings">âš™</button>
       </div>
     </header>
     <section class="counter-table" aria-label="Magic life counter">
       <div class="table-glow" aria-hidden="true"></div>
       <div class="player-grid" id="playerGrid" role="group" aria-label="Player life counters"></div>
-      <p class="table-hint" id="tableHint">Tap + or − to change life · Hold to change by 10</p>
+      <p class="table-hint" id="tableHint">Tap + or âˆ’ to change life Â· Hold to change by 10</p>
     </section>
-    <footer class="counter-footer"><span id="gameSummary">4 players · 40 starting life</span><button id="newGameButton" type="button">New game</button></footer>
+    <footer class="counter-footer"><span id="gameSummary">4 players Â· 40 starting life</span><button id="newGameButton" type="button">New game</button></footer>
   </main>
 
   <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
     <form id="settingsForm" method="dialog">
-      <div class="dialog-heading"><div><p class="settings-kicker">Game setup</p><h1 id="settingsTitle">Set the table</h1></div><button class="dialog-close" type="button" id="closeSettings" aria-label="Close settings">×</button></div>
+      <div class="dialog-heading"><div><p class="settings-kicker">Game setup</p><h1 id="settingsTitle">Set the table</h1></div><button class="dialog-close" type="button" id="closeSettings" aria-label="Close settings">Ã—</button></div>
       <label for="playerCount">Players</label>
       <select id="playerCount" name="playerCount"><option value="2">2 players</option><option value="3">3 players</option><option value="4" selected>4 players</option><option value="5">5 players</option><option value="6">6 players</option></select>
       <label for="startingLife">Starting life</label>
@@ -44,7 +44,7 @@
     </form>
   </dialog>
   <dialog class="counter-dialog" id="counterDialog" aria-labelledby="counterDialogTitle">
-    <div class="dialog-heading"><div><p class="settings-kicker" id="counterDialogKicker">Player counters</p><h2 id="counterDialogTitle">Counters</h2></div><button class="dialog-close" type="button" id="closeCounters" aria-label="Close counters">×</button></div>
+    <div class="dialog-heading"><div><p class="settings-kicker" id="counterDialogKicker">Player counters</p><h2 id="counterDialogTitle">Counters</h2></div><button class="dialog-close" type="button" id="closeCounters" aria-label="Close counters">Ã—</button></div>
     <div id="counterDetails"></div>
   </dialog>
   <script src="js/life-counter.js?v=11"></script>

@@ -48,7 +48,7 @@ h1, h2, h3 { letter-spacing: -.015em; }
   color: var(--tower);
   font-family: var(--font-display);
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -.025em;
 }
 
@@ -466,6 +466,48 @@ h1, h2, h3 { letter-spacing: -.015em; }
   background:
     linear-gradient(135deg, rgba(39, 39, 44, .28), rgba(43, 43, 49, .5)),
     url("../images/dragon-bg.png") center / cover no-repeat;
+}
+.home-page #reserve {
+  background-image:
+    linear-gradient(135deg, rgba(31, 31, 36, .76), rgba(38, 38, 44, .82)),
+    url("../images/dragon-bg.png");
+}
+.home-page #reserve .section-head h2 { color: #f2cb59; }
+.home-page #reserve .section-head p { color: #f3f0e8; }
+.home-page #reserve .form {
+  border-color: rgba(226, 185, 64, .46);
+  border-top-color: #e2b940;
+  background: linear-gradient(145deg, rgba(48, 48, 54, .98), rgba(37, 37, 43, .98));
+}
+.home-page #reserve .field label { color: #f5d66f; }
+.home-page #reserve .field input,
+.home-page #reserve .field textarea,
+.home-page #reserve .field select {
+  border-color: rgba(226, 185, 64, .34);
+  background: #25252b;
+  color: #fffdf7;
+}
+.home-page #reserve .field input::placeholder,
+.home-page #reserve .field textarea::placeholder { color: #c6c2b8; }
+.home-page #reserve .field input:focus,
+.home-page #reserve .field textarea:focus,
+.home-page #reserve .field select:focus {
+  border-color: #e2b940;
+  box-shadow: 0 0 0 3px rgba(226, 185, 64, .18);
+}
+.home-page #reserve .form-status { color: #fffdf7; }
+.home-page #reserve .field-wide > .btn-primary {
+  border: 1px solid #f0d477;
+  background: linear-gradient(145deg, #e7c34f, #c99a28);
+  color: #28282d;
+  box-shadow: 0 5px 0 #8d6819, 0 10px 22px rgba(10, 10, 12, .3), inset 0 1px rgba(255, 248, 210, .48);
+  font-weight: 700;
+  letter-spacing: .015em;
+}
+.home-page #reserve .field-wide > .btn-primary:hover {
+  background: linear-gradient(145deg, #f0d36b, #d6ab38);
+  box-shadow: 0 3px 0 #8d6819, 0 8px 18px rgba(10, 10, 12, .34), inset 0 1px rgba(255, 248, 210, .55);
+  transform: translateY(2px);
 }
 .home-page #events,
 .home-page #about,

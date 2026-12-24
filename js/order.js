@@ -1,4 +1,4 @@
-/* ===== Dice Tower: js/order.js =====
+/* ===== Dragons Trove: js/order.js =====
    Runs order.html only. It reads the SAME menu Google Sheet as the main site (see js/config.js).
    Sheet columns used: Category, Name, Price, Description, Available, and optionally Image (or Photo). */
 
@@ -30,7 +30,7 @@ const FOOD_PHOTO_FILES = [
 const SAMPLE_MENU = `Category,Name,Price,Description,Available
 Espresso Bar,Espresso,90,Double shot of our house blend,Yes
 Espresso Bar,Americano,110,Espresso with hot water,Yes
-Espresso Bar,Cafe Latte,140,Espresso with steamed milk,Yes
+Espresso Bar,Classic Latte,140,Espresso with steamed milk,Yes
 Espresso Bar,Spanish Latte,160,Sweetened condensed milk latte,Yes
 Espresso Bar,Caramel Macchiato,165,Vanilla milk with espresso and caramel drizzle,Yes
 Espresso Bar,Mocha,160,Espresso with dark chocolate and milk,Yes
@@ -585,7 +585,7 @@ async function init() {
   initForm();
   if (orderWasSent) {
     const orderReference = submittedOrderId ? " Order number: " + submittedOrderId + "." : "";
-    document.getElementById("doneText").textContent = "Your order was submitted to the cafe." + orderReference + " Thank you!";
+    document.getElementById("doneText").textContent = "Your order was submitted to the shop." + orderReference + " Thank you!";
     document.getElementById("overlay").hidden = false;
     document.getElementById("doneBtn").focus();
   }

@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Interactive Activities | Dice Tower Board Game Cafe</title>
-  <meta name="description" content="Choose a Dice Tower game night tool: a full-screen Magic life counter or a tabletop dice roller.">
-  <link rel="icon" type="image/png" href="images/favicon.png">
+  <title>Just Activities | Dragons Trove Hobbies &amp; Collectibles</title>
+  <meta name="description" content="Choose a Dragons Trove game night tool: a full-screen Magic life counter or a tabletop dice roller.">
+  <link rel="icon" type="image/png" href="images/Dragons-Trove-mark.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Metamorphous&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/activities.css?v=1">
+  <link rel="stylesheet" href="css/tcg-gallery.css?v=11">
   <link rel="stylesheet" href="css/walking-cat.css">
   <link rel="stylesheet" href="css/medieval.css?v=1">
+  <link rel="stylesheet" href="css/modern-theme.css?v=19">
 </head>
 <body class="activities-page">
   <a class="skip" href="#activityApps">Skip to activities</a>
 
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Dice Tower, back to the main site">
-      <img src="images/logo-wordmark.png" alt="Dice Tower" width="700" height="109">
+    <a class="brand" href="index.html" aria-label="Dragons Trove, back to the main site">
+      <img src="images/Dragons-Trove-mark.png?v=2" alt="" width="346" height="360"><span>Dragons Trove</span>
     </a>
     <nav id="site-nav" class="site-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="order.html">Menu</a>
+      <a href="order.html">Shop</a>
       <a href="gallery.html">Gallery</a>
-      <a href="activities.html" aria-current="page">Interactive Activities</a>
+      <a href="activities.html" aria-current="page">Just Activities</a>
       <a href="index.html#events">Events</a>
       <a href="index.html#about">About</a>
       <a href="index.html#visit">Visit</a>
@@ -39,8 +41,71 @@
   <main>
     <section class="activities-heading">
       <p class="activities-kicker">Tools for game night</p>
-      <h1>Interactive Activities</h1>
+      <h1>Just Activities</h1>
       <p>Pick a tabletop tool and bring it to your game.</p>
+    </section>
+
+    <!-- FEATURED TRADING CARD GAMES -->
+    <section class="tcg-gallery" aria-labelledby="tcgGalleryTitle">
+      <div class="tcg-gallery-inner">
+        <div class="tcg-gallery-heading">
+          <div>
+            <p class="tcg-eyebrow">At Dragons Trove</p>
+            <h2 id="tcgGalleryTitle">Featured card games</h2>
+          </div>
+        </div>
+        <div class="tcg-carousel" id="tcgCarousel" aria-roledescription="carousel" aria-label="Featured trading card games">
+          <div class="tcg-slides" aria-live="off">
+            <article class="tcg-slide is-active" id="tcgSlide0" data-tcg-slide="0" role="tabpanel" aria-labelledby="tcgTab0" aria-hidden="false">
+              <img src="images/tcg/cookierun-braverse-hd.jpg" alt="Cookie Run Braverse TCG characters on a starry blue background" width="3080" height="1732" fetchpriority="high">
+              <div class="tcg-slide-copy">
+                <span class="tcg-slide-kicker">Cookie Run</span>
+                <h3>Braverse</h3>
+                <a class="tcg-shop-link" href="https://cookierunbraverse.com/asia/decks" target="_blank" rel="noopener noreferrer">Discover the game <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+            <article class="tcg-slide" id="tcgSlide1" data-tcg-slide="1" role="tabpanel" aria-labelledby="tcgTab1" aria-hidden="true" inert>
+              <img src="images/tcg/riftbound-origins.png" alt="Ahri, Yasuo, and Jinx in Riftbound League of Legends Trading Card Game key art" width="1500" height="844" loading="lazy">
+              <div class="tcg-slide-copy">
+                <span class="tcg-slide-kicker">League of Legends</span>
+                <h3>Riftbound</h3>
+                <a class="tcg-shop-link" href="https://playriftbound.com/en-us/" target="_blank" rel="noopener noreferrer" tabindex="-1">Discover the game <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+            <article class="tcg-slide" id="tcgSlide2" data-tcg-slide="2" role="tabpanel" aria-labelledby="tcgTab2" aria-hidden="true" inert>
+              <img src="images/tcg/magic-reality-fracture.jpg" alt="A magical battle from Magic: The Gathering Reality Fracture" width="1920" height="1080" loading="lazy">
+              <div class="tcg-slide-copy">
+                <span class="tcg-slide-kicker">Magic: The Gathering</span>
+                <h3>Reality Fracture</h3>
+                <a class="tcg-shop-link" href="https://magic.wizards.com/" target="_blank" rel="noopener noreferrer" tabindex="-1">Discover the game <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+            <article class="tcg-slide" id="tcgSlide3" data-tcg-slide="3" role="tabpanel" aria-labelledby="tcgTab3" aria-hidden="true" inert>
+              <img src="images/tcg/pokemon-30th-celebration.webp" alt="Pikachu, Mew, and Mewtwo above the Pokémon TCG 30th Celebration emblem" width="2880" height="1944" loading="lazy">
+              <div class="tcg-slide-copy">
+                <span class="tcg-slide-kicker">Pokémon TCG</span>
+                <h3>30th Celebration</h3>
+                <a class="tcg-shop-link" href="https://www.30th.pokemon-card.com/product/m6a" target="_blank" rel="noopener noreferrer" tabindex="-1">Explore the celebration <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+            <article class="tcg-slide" id="tcgSlide4" data-tcg-slide="4" role="tabpanel" aria-labelledby="tcgTab4" aria-hidden="true" inert>
+              <img src="images/tcg/vg.jpg" alt="Cardfight!! Vanguard Divinez key art featuring its cardfighters" width="1280" height="720" loading="lazy">
+              <div class="tcg-slide-copy">
+                <span class="tcg-slide-kicker">Cardfight!!</span>
+                <h3>Vanguard</h3>
+                <a class="tcg-shop-link" href="https://en.cf-vanguard.com/" target="_blank" rel="noopener noreferrer" tabindex="-1">Discover the game <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+          </div>
+          <div class="tcg-tabs" role="tablist" aria-label="Choose a featured game">
+            <button class="tcg-tab is-active" type="button" role="tab" id="tcgTab0" aria-selected="true" aria-controls="tcgSlide0" data-tcg-tab="0"><span class="tcg-tab-game">Cookie Run</span><strong>Braverse</strong></button>
+            <button class="tcg-tab" type="button" role="tab" id="tcgTab1" aria-selected="false" aria-controls="tcgSlide1" data-tcg-tab="1" tabindex="-1"><span class="tcg-tab-game">Riftbound</span><strong>League of Legends</strong></button>
+            <button class="tcg-tab" type="button" role="tab" id="tcgTab2" aria-selected="false" aria-controls="tcgSlide2" data-tcg-tab="2" tabindex="-1"><span class="tcg-tab-game">Magic</span><strong>Reality Fracture</strong></button>
+            <button class="tcg-tab" type="button" role="tab" id="tcgTab3" aria-selected="false" aria-controls="tcgSlide3" data-tcg-tab="3" tabindex="-1"><span class="tcg-tab-game">Pokémon</span><strong>30th Celebration</strong></button>
+            <button class="tcg-tab" type="button" role="tab" id="tcgTab4" aria-selected="false" aria-controls="tcgSlide4" data-tcg-tab="4" tabindex="-1"><span class="tcg-tab-game">Cardfight!!</span><strong>Vanguard</strong></button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="activity-apps" id="activityApps" aria-label="Available game night apps">
@@ -102,7 +167,7 @@
   </div>
 
   <footer class="site-footer">
-    <p><strong>Dice Tower Board Game Cafe</strong>, Golden Country Homes, Alanginan. Open Monday to Saturday 11:00 AM to 8:00 PM.</p>
+    <p><strong>Dragons Trove Hobbies &amp; Collectibles</strong>, Hilltop Kumintang Ibaba, Batangas City. Store hours: Monday to Saturday 11:00 AM to 8:00 PM.</p>
     <nav class="footer-links" aria-label="Social media and contact">
       <a href="https://www.facebook.com/dicetowerboardgamecafe" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.3-1.3 1.4-1.3h1.5V5.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v2.8h2.4V21z"/></svg>
@@ -110,12 +175,13 @@
       <a href="https://www.instagram.com/dicetowerboardgamecafeph" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="icon-dot" cx="17.5" cy="6.8" r="1"/></svg>
       </a>
-      <a href="mailto:dicetowerboardgamecafe@gmail.com" aria-label="Email Dice Tower" title="Email Dice Tower">
+      <a href="mailto:dicetowerboardgamecafe@gmail.com" aria-label="Email Dragons Trove" title="Email Dragons Trove">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path class="gmail-mark" d="m3.5 6 8.5 7 8.5-7"/></svg>
       </a>
     </nav>
   </footer>
 
   <script src="js/activities.js"></script>
+  <script src="js/tcg-gallery.js?v=1"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* ===== Dice Tower: js/config.js =====
+/* ===== Dragons Trove: js/config.js =====
    The only file you need to edit to connect the website to Google Sheets. */
 
 const SITE_CONFIG = {

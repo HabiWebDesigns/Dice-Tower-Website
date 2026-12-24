@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Order Online | Dice Tower Board Game Cafe</title>
-  <meta name="description" content="Order coffee, pastries and brunch from Dice Tower Board Game Cafe ahead of time.">
-  <link rel="icon" type="image/png" href="images/favicon.png">
+  <title>Shop | Dragons Trove Hobbies &amp; Collectibles</title>
+  <meta name="description" content="Browse available products from Dragons Trove Hobbies &amp; Collectibles.">
+  <link rel="icon" type="image/png" href="images/Dragons-Trove-mark.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Metamorphous&display=swap"
@@ -15,24 +15,25 @@
   <link rel="stylesheet" href="css/order.css?v=4">
   <link rel="stylesheet" href="css/dice.css?v=4">
   <link rel="stylesheet" href="css/medieval.css?v=1">
+  <link rel="stylesheet" href="css/modern-theme.css?v=19">
 </head>
 
 <body class="order-body">
 
-  <a class="skip" href="#menuList">Skip to the food list</a>
+  <a class="skip" href="#menuList">Skip to the shop items</a>
 
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Dice Tower, back to the main site">
-      <img src="images/logo-wordmark.png" alt="Dice Tower" width="700" height="109">
+    <a class="brand" href="index.html" aria-label="Dragons Trove, back to the main site">
+      <img src="images/Dragons-Trove-mark.png?v=2" alt="" width="346" height="360"><span>Dragons Trove</span>
     </a>
     <nav id="site-nav" class="site-nav">
       <a href="index.html">Home</a>
       <a href="gallery.html">Gallery</a>
-      <a href="activities.html">Interactive Activities</a>
+      <a href="activities.html">Just Activities</a>
       <a href="index.html#events">Events</a>
       <a href="index.html#about">About</a>
       <a href="index.html#visit">Visit</a>
-      <a href="order.html" aria-current="page">Order online</a>
+      <a href="order.html" aria-current="page">Shop</a>
       <a class="nav-cta" href="index.html#reserve">Reserve a table</a>
     </nav>
     <button class="cart-toggle" id="openCart" type="button" aria-label="Open your cart, 0 items">
@@ -50,20 +51,20 @@
 
   <main class="order-page">
     <div class="section-head">
-      <h1>Order ahead</h1>
-      <p>Choose your drinks and food, then send your order to the cafe. We start preparing it as soon as we see it.</p>
+      <h1>Shop Dragons Trove</h1>
+      <p>Choose your items and send your order to Dragons Trove. We will confirm it as soon as we can.</p>
     </div>
 
     <div class="order-layout">
-      <section aria-label="Menu">
+      <section aria-label="Shop items">
         <div class="order-tools">
-          <div class="tabs" id="menuTabs" role="tablist" aria-label="Menu categories"></div>
+          <div class="tabs" id="menuTabs" role="tablist" aria-label="Shop categories"></div>
           <label class="search">
-            <span class="visually-hidden">Search the menu</span>
-            <input type="search" id="menuSearch" placeholder="Search drinks and food" autocomplete="off">
+            <span class="visually-hidden">Search shop items</span>
+            <input type="search" id="menuSearch" placeholder="Search shop items" autocomplete="off">
           </label>
         </div>
-        <div id="menuStatus" class="status-note" aria-live="polite">Loading the menu...</div>
+        <div id="menuStatus" class="status-note" aria-live="polite">Loading shop items...</div>
         <div id="menuList" class="food-grid"></div>
       </section>
 
@@ -115,7 +116,7 @@
             <div class="pay-box">
               <h3>Pay with InstaPay</h3>
               <p class="pay-amount">Amount to pay: <strong id="payAmount">&#8369;0</strong></p>
-              <img class="qr" src="images/instapay-qr.png" alt="InstaPay QR code for Dice Tower Board Game Cafe"
+              <img class="qr" src="images/instapay-qr.png" alt="InstaPay QR code for Dragons Trove Hobbies &amp; Collectibles"
                 width="780" height="807">
               <a class="qr-save" href="images/instapay-qr.png" download="dice-tower-instapay-qr.png">Save the QR
                 image</a>
@@ -178,7 +179,7 @@
   </aside>
 
   <footer class="site-footer">
-    <p><strong>Dice Tower Board Game Cafe</strong>, Golden Country Homes, Alanginan. Open Monday to Saturday 11:00 AM to
+    <p><strong>Dragons Trove Hobbies &amp; Collectibles</strong>, Hilltop Kumintang Ibaba, Batangas City. Store hours: Monday to Saturday 11:00 AM to
       8:00 PM.</p>
     <nav class="footer-links" aria-label="Social media and contact">
       <a href="https://www.facebook.com/dicetowerboardgamecafe" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
@@ -187,15 +188,15 @@
       <a href="https://www.instagram.com/dicetowerboardgamecafeph" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="icon-dot" cx="17.5" cy="6.8" r="1"/></svg>
       </a>
-      <a href="mailto:dicetowerboardgamecafe@gmail.com" aria-label="Email Dice Tower" title="Email Dice Tower">
+      <a href="mailto:dicetowerboardgamecafe@gmail.com" aria-label="Email Dragons Trove" title="Email Dragons Trove">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path class="gmail-mark" d="m3.5 6 8.5 7 8.5-7"/></svg>
       </a>
     </nav>
   </footer>
 
   <script src="js/config.js?v=4"></script>
-  <script src="js/order.js?v=6"></script>
-  <script src="js/dice.js?v=6"></script>
+  <script src="js/order.js?v=7"></script>
+  <script src="js/dice.js?v=8"></script>
 </body>
 
 </html>

@@ -17,7 +17,7 @@
   photos.forEach((filename, index) => {
     const photo = {
       src: `images/gallery/${filename}`,
-      alt: `Dice Tower community photo ${index + 1}`
+      alt: `Dragons Trove community photo ${index + 1}`
     };
     const button = document.createElement("button");
     button.type = "button";

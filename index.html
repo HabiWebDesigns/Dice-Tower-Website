@@ -4,30 +4,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dice Tower Board Game Cafe | Golden Country Homes, Alanginan</title>
+  <title>Dragons Trove Hobbies &amp; Collectibles | Hilltop Kumintang Ibaba, Batangas City</title>
   <meta name="description"
-    content="Coffee, pastries, board games and Magic: The Gathering nights at Dice Tower Board Game Cafe. Open Monday to Saturday 11:00 AM to 8:00 PM.">
-  <link rel="icon" type="image/png" href="images/favicon.png">
+    content="Discover trading card games, tabletop games, Dungeons &amp; Dragons, model kits and collectibles at Dragons Trove in Batangas City.">
+  <link rel="icon" type="image/png" href="images/Dragons-Trove-mark.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Metamorphous&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/dice.css?v=5">
-<<<<<<< Updated upstream
   <link rel="stylesheet" href="css/tcg-gallery.css?v=11">
   <link rel="stylesheet" href="css/about-visit.css?v=2">
-=======
   <link rel="stylesheet" href="css/medieval.css?v=1">
->>>>>>> Stashed changes
+  <link rel="stylesheet" href="css/modern-theme.css?v=19">
 </head>
 
-<body>
+<body class="home-page">
 
   <a class="skip" href="#events">Skip to content</a>
 
   <script>document.documentElement.classList.add("intro-active");</script>
-  <div class="page-intro" id="pageIntro" aria-label="Dice Tower page intro">
+  <div class="page-intro" id="pageIntro" aria-label="Dragons Trove page intro">
     <p class="intro-message" id="introMessage" aria-live="polite">Rolling for the perfect start...</p>
     <div class="intro-die" id="introDie" aria-hidden="true">
       <svg class="d20-svg" viewBox="0 0 200 200">
@@ -68,16 +66,17 @@
   </div>
 
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Dice Tower, back to top">
-      <img src="images/logo-wordmark.png" alt="Dice Tower" width="700" height="109">
+    <a class="brand" href="#home" aria-label="Dragons Trove, back to top">
+      <img src="images/Dragons-Trove-mark.png?v=2" alt="" width="346" height="360">
+      <span>Dragons Trove</span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
     <nav id="site-nav" class="site-nav">
-      <a href="order.html">Menu</a>
+      <a href="order.html">Shop</a>
       <a href="gallery.html">Gallery</a>
-      <a href="activities.html">Interactive Activities</a>
+      <a href="activities.html">Just Activities</a>
       <a href="#events">Events</a>
       <a href="#about">About</a>
       <a href="#visit">Visit</a>
@@ -90,85 +89,76 @@
     <!-- HERO -->
     <section id="home" class="hero">
       <div class="hero-text">
-        <h1>Coffee, cards, and quests await.</h1>
-        <p class="lede">A board game cafe with a local game store feel in Golden Country Homes, Alanginan. Grab a latte,
-          claim a table, and play Magic, Dungeons and Dragons, or anything off our shelf.</p>
+        <h1>Enter the World of Dragons Trove.</h1>
+        <p class="open-status closed" id="openStatus" aria-live="polite">
+          <span class="status-copy">
+            <strong class="status-label">Closed now</strong>
+            <span class="status-hours">Opening time updates daily</span>
+          </span>
+        </p>
+        <p class="lede">Discover trading card games, Dungeons &amp; Dragons, model kits, board games, and collectibles at our shop in Hilltop Kumintang Ibaba, Batangas City.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="order.html">Explore the menu</a>
+          <a class="btn btn-primary" href="order.html">Browse the shop</a>
           <a class="btn btn-ghost" href="#reserve">Reserve a table</a>
         </div>
       </div>
       <div class="hero-art">
-        <img src="images/logo.png?v=2" width="847" height="1000"
-          alt="Dice Tower logo: a red dragon curled around a stone tower, serving a burger on a platter">
-        <p class="open-status" id="openStatus" aria-live="polite">
-          <span class="status-copy">
-            <strong class="status-label">Cafe hours</strong>
-            <span class="status-hours">Opening time updates daily</span>
-          </span>
-        </p>
+        <img src="images/Dragons-Trove-mark.png?v=3" width="346" height="360"
+          alt="Dragons Trove dragon emblem">
       </div>
     </section>
 
-    <!-- FEATURED TRADING CARD GAMES -->
-    <section class="tcg-gallery" aria-labelledby="tcgGalleryTitle">
-      <div class="tcg-gallery-inner">
-        <div class="tcg-gallery-heading">
-          <div>
-            <p class="tcg-eyebrow">At the Dice Tower</p>
-            <h2 id="tcgGalleryTitle">Featured card games</h2>
-          </div>
+    <!-- WHAT TO DO -->
+    <section id="offers" class="section offers-section" aria-labelledby="offersTitle">
+      <div class="section-head">
+        <p class="offers-kicker">At the Dragon’s Trove</p>
+        <h2 id="offersTitle">What can you do?</h2>
+        <p>Find your kind of adventure, from trading cards and tabletop stories to creative builds and board games.</p>
+      </div>
+      <div class="offers-carousel" id="offersCarousel" data-offers-carousel aria-roledescription="carousel" aria-label="Things to do at Dragons Trove">
+        <div class="offers-slides" aria-live="off">
+          <article class="offers-slide is-active" id="offerSlide0" data-offer-slide="0" role="tabpanel" aria-labelledby="offerTab0" aria-label="1 of 4: Trading card games" aria-hidden="false">
+            <div class="offers-slide-art offers-slide-art--tcg" aria-hidden="true"></div>
+            <div class="offers-slide-copy">
+              <span class="offers-slide-kicker">Play and collect</span>
+              <h3>Trading card games</h3>
+              <p>Bring a deck, discover a new game, or meet up for a match.</p>
+              <span class="offers-photo-note">Photo coming soon</span>
+            </div>
+          </article>
+          <article class="offers-slide" id="offerSlide1" data-offer-slide="1" role="tabpanel" aria-labelledby="offerTab1" aria-label="2 of 4: Dungeons and Dragons" aria-hidden="true" inert>
+            <div class="offers-slide-art offers-slide-art--dnd" aria-hidden="true"></div>
+            <div class="offers-slide-copy">
+              <span class="offers-slide-kicker">Tell a story</span>
+              <h3>Dungeons &amp; Dragons</h3>
+              <p>Gather your party, roll the dice, and make a story together.</p>
+              <span class="offers-photo-note">Photo coming soon</span>
+            </div>
+          </article>
+          <article class="offers-slide" id="offerSlide2" data-offer-slide="2" role="tabpanel" aria-labelledby="offerTab2" aria-label="3 of 4: Model kits" aria-hidden="true" inert>
+            <div class="offers-slide-art offers-slide-art--models" aria-hidden="true"></div>
+            <div class="offers-slide-copy">
+              <span class="offers-slide-kicker">Build and create</span>
+              <h3>Model kits</h3>
+              <p>Take a seat, work on a build, and share your latest project.</p>
+              <span class="offers-photo-note">Photo coming soon</span>
+            </div>
+          </article>
+          <article class="offers-slide" id="offerSlide3" data-offer-slide="3" role="tabpanel" aria-labelledby="offerTab3" aria-label="4 of 4: Board games" aria-hidden="true" inert>
+            <div class="offers-slide-art offers-slide-art--board" aria-hidden="true"></div>
+            <div class="offers-slide-copy">
+              <span class="offers-slide-kicker">Gather around</span>
+              <h3>Board games</h3>
+              <p>Choose a game from the shelf and make the table yours.</p>
+              <span class="offers-photo-note">Photo coming soon</span>
+            </div>
+          </article>
         </div>
-        <div class="tcg-carousel" id="tcgCarousel" aria-roledescription="carousel" aria-label="Featured trading card games">
-          <div class="tcg-slides" aria-live="off">
-            <article class="tcg-slide is-active" id="tcgSlide0" data-tcg-slide="0" role="tabpanel" aria-labelledby="tcgTab0" aria-hidden="false">
-              <img src="images/tcg/cookierun-braverse-hd.jpg" alt="Cookie Run Braverse TCG characters on a starry blue background" width="3080" height="1732" fetchpriority="high">
-              <div class="tcg-slide-copy">
-                <span class="tcg-slide-kicker">Cookie Run</span>
-                <h3>Braverse</h3>
-                <a class="tcg-shop-link" href="https://cookierunbraverse.com/asia/decks" target="_blank" rel="noopener noreferrer">Discover the game <span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </article>
-            <article class="tcg-slide" id="tcgSlide1" data-tcg-slide="1" role="tabpanel" aria-labelledby="tcgTab1" aria-hidden="true" inert>
-              <img src="images/tcg/riftbound-origins.png" alt="Ahri, Yasuo, and Jinx in Riftbound League of Legends Trading Card Game key art" width="1500" height="844" loading="lazy">
-              <div class="tcg-slide-copy">
-                <span class="tcg-slide-kicker">League of Legends</span>
-                <h3>Riftbound</h3>
-                <a class="tcg-shop-link" href="https://playriftbound.com/en-us/" target="_blank" rel="noopener noreferrer" tabindex="-1">Discover the game <span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </article>
-            <article class="tcg-slide" id="tcgSlide2" data-tcg-slide="2" role="tabpanel" aria-labelledby="tcgTab2" aria-hidden="true" inert>
-              <img src="images/tcg/magic-reality-fracture.jpg" alt="A magical battle from Magic: The Gathering Reality Fracture" width="1920" height="1080" loading="lazy">
-              <div class="tcg-slide-copy">
-                <span class="tcg-slide-kicker">Magic: The Gathering</span>
-                <h3>Reality Fracture</h3>
-                <a class="tcg-shop-link" href="https://magic.wizards.com/" target="_blank" rel="noopener noreferrer" tabindex="-1">Discover the game <span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </article>
-            <article class="tcg-slide" id="tcgSlide3" data-tcg-slide="3" role="tabpanel" aria-labelledby="tcgTab3" aria-hidden="true" inert>
-              <img src="images/tcg/pokemon-30th-celebration.webp" alt="Pikachu, Mew, and Mewtwo above the Pokémon TCG 30th Celebration emblem" width="2880" height="1944" loading="lazy">
-              <div class="tcg-slide-copy">
-                <span class="tcg-slide-kicker">Pokémon TCG</span>
-                <h3>30th Celebration</h3>
-                <a class="tcg-shop-link" href="https://www.30th.pokemon-card.com/product/m6a" target="_blank" rel="noopener noreferrer" tabindex="-1">Explore the celebration <span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </article>
-            <article class="tcg-slide" id="tcgSlide4" data-tcg-slide="4" role="tabpanel" aria-labelledby="tcgTab4" aria-hidden="true" inert>
-              <img src="images/tcg/vg.jpg" alt="Cardfight!! Vanguard Divinez key art featuring its cardfighters" width="1280" height="720" loading="lazy">
-              <div class="tcg-slide-copy">
-                <span class="tcg-slide-kicker">Cardfight!!</span>
-                <h3>Vanguard</h3>
-                <a class="tcg-shop-link" href="https://en.cf-vanguard.com/" target="_blank" rel="noopener noreferrer" tabindex="-1">Discover the game <span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </article>
-          </div>
-          <div class="tcg-tabs" role="tablist" aria-label="Choose a featured game">
-            <button class="tcg-tab is-active" type="button" role="tab" id="tcgTab0" aria-selected="true" aria-controls="tcgSlide0" data-tcg-tab="0"><span class="tcg-tab-game">Cookie Run</span><strong>Braverse</strong></button>
-            <button class="tcg-tab" type="button" role="tab" id="tcgTab1" aria-selected="false" aria-controls="tcgSlide1" data-tcg-tab="1" tabindex="-1"><span class="tcg-tab-game">Riftbound</span><strong>League of Legends</strong></button>
-            <button class="tcg-tab" type="button" role="tab" id="tcgTab2" aria-selected="false" aria-controls="tcgSlide2" data-tcg-tab="2" tabindex="-1"><span class="tcg-tab-game">Magic</span><strong>Reality Fracture</strong></button>
-            <button class="tcg-tab" type="button" role="tab" id="tcgTab3" aria-selected="false" aria-controls="tcgSlide3" data-tcg-tab="3" tabindex="-1"><span class="tcg-tab-game">Pokémon</span><strong>30th Celebration</strong></button>
-            <button class="tcg-tab" type="button" role="tab" id="tcgTab4" aria-selected="false" aria-controls="tcgSlide4" data-tcg-tab="4" tabindex="-1"><span class="tcg-tab-game">Cardfight!!</span><strong>Vanguard</strong></button>
-          </div>
+        <div class="offers-tabs" role="tablist" aria-label="Choose an activity">
+          <button class="offers-tab is-active" type="button" role="tab" id="offerTab0" aria-selected="true" aria-controls="offerSlide0" data-offer-tab="0"><span>01</span><strong>Trading card games</strong></button>
+          <button class="offers-tab" type="button" role="tab" id="offerTab1" aria-selected="false" aria-controls="offerSlide1" data-offer-tab="1" tabindex="-1"><span>02</span><strong>Dungeons &amp; Dragons</strong></button>
+          <button class="offers-tab" type="button" role="tab" id="offerTab2" aria-selected="false" aria-controls="offerSlide2" data-offer-tab="2" tabindex="-1"><span>03</span><strong>Model kits</strong></button>
+          <button class="offers-tab" type="button" role="tab" id="offerTab3" aria-selected="false" aria-controls="offerSlide3" data-offer-tab="3" tabindex="-1"><span>04</span><strong>Board games</strong></button>
         </div>
       </div>
     </section>
@@ -190,17 +180,15 @@
       <div class="about-copy">
         <p class="place-kicker">A seat at the table</p>
         <h2>Pull up a chair.</h2>
-        <p>We started Dice Tower for the students and card players who never had a comfortable place to play. Good
-          coffee, big tables, and a shelf of games you can borrow for the afternoon.</p>
-        <p>New to tabletop games? Ask at the counter and we will teach you a game in ten minutes. Already have a deck?
-          Bring it. Singles, sleeves and playmats are on the shelf by the door.</p>
-        <a class="about-invite" href="#visit">Find your way to the tavern <span aria-hidden="true">↗</span></a>
+        <p>Dragons Trove brings together hobbyists, collectors, and players with a welcoming place to discover new interests and share what they love.</p>
+        <p>Browse trading card games, model kits, collectibles, and tabletop games. New to a game? Ask our team and we will help you get started.</p>
+        <a class="about-invite" href="#visit">Find our shop <span aria-hidden="true">↗</span></a>
         <span class="about-seal" aria-hidden="true">D20</span>
       </div>
-      <ul class="about-facts" aria-label="What you will find at Dice Tower">
+      <ul class="about-facts" aria-label="What you will find at Dragons Trove">
         <li><span class="fact-index" aria-hidden="true">01</span><div><strong>Weekly TCG play</strong><span>Magic: The Gathering and other TCGs, played here every week.</span></div></li>
-        <li><span class="fact-index" aria-hidden="true">02</span><div><strong>Games on the shelf</strong><span>Our board game library is free to play with any order.</span></div></li>
-        <li><span class="fact-index" aria-hidden="true">03</span><div><strong>A table for everyone</strong><span>Student friendly prices and long, quiet afternoons.</span></div></li>
+        <li><span class="fact-index" aria-hidden="true">02</span><div><strong>Games on the shelf</strong><span>Find a board game for your next group session.</span></div></li>
+        <li><span class="fact-index" aria-hidden="true">03</span><div><strong>A table for everyone</strong><span>Friendly prices and space for a relaxed game session.</span></div></li>
       </ul>
     </section>
 
@@ -208,18 +196,18 @@
     <section id="visit" class="section visit visit-tavern">
       <div class="visit-heading">
         <p class="place-kicker">Chart a course</p>
-        <h2>Find your way to the tower.</h2>
-        <p>Good games and a warm welcome are waiting in Alanginan.</p>
+        <h2>Find your way to Dragons Trove.</h2>
+        <p>Explore hobbies, games, and collectibles in Batangas City.</p>
       </div>
       <div class="visit-layout">
       <div class="visit-info">
         <div class="visit-location">
           <span class="location-emblem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg></span>
-          <div><span class="detail-label">Our location</span><address>Golden Country Homes<br>Alanginan</address></div>
+          <div><span class="detail-label">Our location</span><address>Hilltop Kumintang Ibaba<br>Batangas City</address></div>
         </div>
-        <div class="hours-heading"><h3>Opening hours</h3><span>Monday – Saturday</span></div>
+        <div class="hours-heading"><h3>Shop hours</h3><span>Monday – Saturday</span></div>
         <table class="hours">
-          <caption class="visually-hidden">Opening hours</caption>
+          <caption class="visually-hidden">Shop hours</caption>
           <tr data-hours-day="Monday">
             <th scope="row">Monday <span class="today-marker">Today</span></th>
             <td>11:00 AM to 8:00 PM</td>
@@ -250,16 +238,16 @@
           </tr>
         </table>
         <a class="btn btn-primary directions-link" target="_blank" rel="noopener noreferrer"
-          href="https://www.google.com/maps/search/?api=1&query=Dice+Tower+Board+Game+Cafe">Get directions <span aria-hidden="true">↗</span></a>
+          href="https://maps.app.goo.gl/j55PYfdchSKauTth8">Get directions <span aria-hidden="true">↗</span></a>
       </div>
       <div class="map-card">
-        <div class="map-card-heading"><span>Local map</span><span class="map-card-location"><i aria-hidden="true"></i> Alanginan</span></div>
+        <div class="map-card-heading"><span>Local map</span><span class="map-card-location"><i aria-hidden="true"></i> Batangas City</span></div>
         <div class="map-frame">
-        <iframe title="Map showing Golden Country Homes, Alanginan" loading="lazy"
+        <iframe title="Map showing Hilltop Kumintang Ibaba, Batangas City" loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4873.875512984858!2d121.07132687600064!3d13.785962386609494!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd0fa6397ee605%3A0xbcc55e338edc14ad!2sDice%20Tower%20Board%20Game%20Cafe!5e1!3m2!1sen!2sph!4v1792297805161!5m2!1sen!2sph"></iframe>
+          src="https://www.google.com/maps?q=Hilltop+Kumintang+Ibaba,+Batangas+City&output=embed"></iframe>
         </div>
-        <div class="map-card-footer"><span>Golden Country Homes · Alanginan</span><span class="map-compass" aria-hidden="true">N</span></div>
+        <div class="map-card-footer"><span>Hilltop Kumintang Ibaba · Batangas City</span><span class="map-compass" aria-hidden="true">N</span></div>
       </div>
       </div>
     </section>
@@ -334,7 +322,7 @@
   </aside>
 
   <footer class="site-footer">
-    <p><strong>Dice Tower Board Game Cafe</strong>, Golden Country Homes, Alanginan. Open Monday to Saturday 11:00 AM to
+    <p><strong>Dragons Trove Hobbies &amp; Collectibles</strong>, Hilltop Kumintang Ibaba, Batangas City. Store hours: Monday to Saturday 11:00 AM to
       8:00 PM.</p>
     <nav class="footer-links" aria-label="Social media and contact">
       <a href="https://www.facebook.com/dicetowerboardgamecafe" target="_blank" rel="noopener noreferrer"
@@ -352,7 +340,7 @@
           <circle class="icon-dot" cx="17.5" cy="6.8" r="1" />
         </svg>
       </a>
-      <a href="mailto:dicetowerboardgamecafe@gmail.com" aria-label="Email Dice Tower" title="Email Dice Tower">
+      <a href="mailto:dicetowerboardgamecafe@gmail.com" aria-label="Email Dragons Trove" title="Email Dragons Trove">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <rect x="2.5" y="4.5" width="19" height="15" rx="2" />
           <path class="gmail-mark" d="m3.5 6 8.5 7 8.5-7" />
@@ -362,8 +350,10 @@
   </footer>
 
   <script src="js/config.js?v=3"></script>
-  <script src="js/script.js?v=7"></script>
-  <script src="js/dice.js?v=7"></script>
+  <script src="js/script.js?v=8"></script>
+  <script src="js/tcg-gallery.js?v=1"></script>
+  <script src="js/offers-gallery.js?v=1"></script>
+  <script src="js/dice.js?v=8"></script>
 </body>
 
 </html>

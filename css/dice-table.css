@@ -26,7 +26,7 @@
 .die-facets-edge { fill:none; stroke:rgba(38,23,24,.62); stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round; }
 .die-outline { fill:none; stroke:rgba(255,237,204,.9); stroke-width:1.7; stroke-linejoin:round; }
 .die-glint { fill:none; stroke:rgba(255,250,230,.8); stroke-width:2; stroke-linecap:round; opacity:.8; }
-.die-number { fill:#fff9e9; stroke:rgba(42,22,22,.58); stroke-width:1.4; paint-order:stroke; font:700 30px var(--font-display); letter-spacing:-1px; text-anchor:middle; dominant-baseline:central; filter:drop-shadow(0 2px 1px rgba(0,0,0,.35)); }
+.die-number { fill:#fff9e9; stroke:rgba(42,22,22,.58); stroke-width:1.4; paint-order:stroke; font:700 30px var(--font-display); letter-spacing:-1px; text-anchor:middle; dominant-baseline:central; filter:drop-shadow(0 2px 1px rgba(40,40,45,.35)); }
 .die-number--compact { font-size:22px; letter-spacing:-1.5px; }
 .die-pip { fill:#553d28; stroke:rgba(255,246,220,.8); stroke-width:.9; filter:drop-shadow(0 1px 1px rgba(20,12,8,.35)); }
 .dice-rolling .die-stage { animation:dice-tumble 1.3s cubic-bezier(.25,.7,.35,1) both; }

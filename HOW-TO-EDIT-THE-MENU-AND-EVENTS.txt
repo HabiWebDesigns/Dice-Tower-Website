@@ -27,7 +27,7 @@ ONE-TIME SETUP (web developer)
 5. Open js/config.js and paste the links:
       MENU_CSV_URL:   "link for the Menu tab",
       EVENTS_CSV_URL: "link for the Events tab",
-   Also set RESERVATION_EMAIL to the cafe's real email address.
+   Also set RESERVATION_EMAIL to the shop email address.
 
 FOLDERS
 =======

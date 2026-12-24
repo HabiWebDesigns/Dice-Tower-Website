@@ -16,4 +16,4 @@ ONE-TIME SETUP (done by the web developer)
       const MENU_CSV_URL = "PASTE LINK HERE";
 5. Optional: import events.csv into a second tab, publish that tab as CSV too,
    and paste that link into EVENTS_CSV_URL.
-6. Set RESERVATION_EMAIL in script.js to the cafe's real email address.
+6. Set RESERVATION_EMAIL in script.js to the shop email address.

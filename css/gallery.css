@@ -90,7 +90,7 @@
   border-radius: 10px;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 20px 70px rgba(0, 0, 0, .55);
+  box-shadow: 0 20px 70px rgba(38, 38, 43, .55);
 }
 
 .photo-viewer::backdrop {

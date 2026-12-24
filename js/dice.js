@@ -1,4 +1,4 @@
-/* ===== Dice Tower: js/dice.js =====
+/* ===== Dragons Trove: js/dice.js =====
    Shared roll behavior for the D20 section and the floating D20 widget. */
 (function () {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -59,7 +59,7 @@
   function message(n) {
     if (n === 67) return "SIIIIIXXXXXX SEEEEEEEEVVVVVVEEEEEEENNN";
     if (n === 20) return "Natural 20! Critical hit!";
-    if (n === 1) return "Natural 1. Critical fail. Coffee will fix it.";
+    if (n === 1) return "Natural 1. Critical fail. Another roll might fix it.";
     if (n >= 15) return "Great roll. The table is yours.";
     if (n >= 8) return "Solid roll. Keep playing.";
     return "Rough roll. Reroll, the dice owe you.";

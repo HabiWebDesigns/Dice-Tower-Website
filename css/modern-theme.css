@@ -53,11 +53,14 @@ h1, h2, h3 { letter-spacing: -.015em; }
 }
 
 .brand img {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--tower);
-  box-shadow: 0 3px 10px rgba(39, 39, 44, .2);
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(126px, 13vw, 176px);
+  height: 54px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  object-fit: contain;
 }
 
 .site-nav { gap: clamp(.75rem, 1.5vw, 1.5rem); }
@@ -76,6 +79,10 @@ h1, h2, h3 { letter-spacing: -.015em; }
 }
 .nav-cta:hover { background: #e7bf50; color: #242429; }
 .nav-toggle span { background: var(--tower); }
+
+@media (max-width: 820px) {
+  .brand img { width: 126px; height: 46px; }
+}
 
 .home-page .site-header {
   position: absolute;
@@ -228,13 +235,32 @@ h1, h2, h3 { letter-spacing: -.015em; }
 }
 .field input:focus, .field textarea:focus, .field select:focus { border-color: #b68c28; box-shadow: 0 0 0 3px rgba(216, 173, 54, .18); }
 .site-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
   border: 0;
   background: #29292e;
   color: #d8d6d0;
 }
+.site-footer > p { grid-column: 1; }
 .site-footer strong { color: #f0d174; }
+.footer-actions-row { display: flex; grid-column: 1; align-items: center; gap: 1rem; }
+.footer-bir { display: flex; justify-content: flex-start; margin: 0; }
+.footer-bir img {
+  display: block;
+  width: min(180px, 30vw);
+  max-height: 88px;
+  object-fit: contain;
+}
+.site-footer .footer-links { justify-self: start; margin: 0; }
 .footer-links a { border-color: rgba(240, 209, 116, .24); background: #36363d; color: #f0d174; }
 .footer-links a:hover, .footer-links a:focus-visible { background: var(--castle-gold); color: #29292e; }
+
+@media (max-width: 520px) {
+  .footer-bir img { width: min(100px, 25vw); max-height: 68px; }
+  .site-footer .footer-links { gap: .4rem; }
+  .site-footer .footer-links a { width: 2.35rem; height: 2.35rem; }
+}
 
 .gallery-page, .activities-page, .dice-table-page, .order-body {
   background: #f4f2ed;
@@ -352,6 +378,18 @@ h1, h2, h3 { letter-spacing: -.015em; }
 .tool-button, .dialog-close { background: #3b3b42; }
 .settings-dialog, .counter-dialog { border-color: #59585e; background: #38383e; }
 .settings-dialog select { border-color: #5c5b61; background: #303036; }
+.counter-page .settings-dialog,
+.counter-page .counter-dialog { color: #f4f1e9; }
+.counter-page .dialog-heading h1,
+.counter-page .dialog-heading h2,
+.counter-page .extra-counter strong { color: #f4f1e9; }
+.counter-page .settings-kicker,
+.counter-page .counter-group-title,
+.counter-page .extra-counter output { color: #f0d174; }
+.counter-page .settings-dialog label,
+.counter-page .settings-note,
+.counter-page .commander-rule { color: #bdbbc0; }
+.counter-page .settings-dialog select { color: #f4f1e9; }
 .start-game { background: #d8ad36; color: #29292e; }
 .game-announcement-panel { border: 1px solid #d8ad36; border-radius: 18px; background: linear-gradient(145deg, #45454b, #303036 75%); }
 .game-announcement-close { border-radius: 999px; background: #d8ad36; color: #29292e; box-shadow: none; }
@@ -698,6 +736,10 @@ h1, h2, h3 { letter-spacing: -.015em; }
     radial-gradient(ellipse at 50% 0, rgba(216, 173, 54, .07), transparent 44%),
     linear-gradient(135deg, #34343a, #29292f 56%, #36363c);
 }
+.home-page .offers-section {
+  min-height: 100svh;
+  padding: clamp(3rem, 6vh, 5rem) clamp(.75rem, 2vw, 2rem) clamp(4rem, 7vh, 6rem);
+}
 .offers-section .section-head { margin-inline: auto; text-align: center; }
 .offers-section .offers-kicker {
   margin: 0 0 .5rem;
@@ -711,7 +753,7 @@ h1, h2, h3 { letter-spacing: -.015em; }
 .offers-section .section-head > p:last-child { margin-inline: auto; color: #d6d3cb; }
 .offers-carousel {
   position: relative;
-  height: clamp(560px, 72vh, 860px);
+  height: clamp(560px, 70vh, 800px);
   min-height: 560px;
   width: 100%;
   margin: 0 auto;
@@ -739,16 +781,16 @@ h1, h2, h3 { letter-spacing: -.015em; }
 .offers-slide.is-active .offers-slide-art { animation: offers-drift 8s ease-out both; }
 @keyframes offers-drift { from { transform: scale(1.01); } to { transform: scale(1.07); } }
 .offers-slide-art--tcg {
-  background: radial-gradient(ellipse at 66% 28%, rgba(216, 173, 54, .23), transparent 28%), radial-gradient(ellipse at 74% 82%, rgba(142, 105, 52, .2), transparent 32%), linear-gradient(125deg, #25252a, #3b3630 52%, #29292f);
+  background: url("../images/DT2-cards.jpg") center / cover no-repeat;
 }
 .offers-slide-art--dnd {
-  background: radial-gradient(ellipse at 70% 34%, rgba(172, 119, 55, .22), transparent 27%), radial-gradient(ellipse at 73% 82%, rgba(91, 57, 35, .28), transparent 36%), linear-gradient(125deg, #25252a, #3d3430 54%, #29292f);
+  background: url("../images/dt2-dnd.jpg") center / cover no-repeat;
 }
 .offers-slide-art--models {
-  background: radial-gradient(ellipse at 67% 35%, rgba(190, 178, 145, .15), transparent 26%), radial-gradient(ellipse at 76% 82%, rgba(132, 120, 95, .16), transparent 34%), linear-gradient(125deg, #25252a, #37383a 54%, #29292f);
+  background: url("../images/dt2-models.jpg") center / cover no-repeat;
 }
 .offers-slide-art--board {
-  background: radial-gradient(ellipse at 68% 30%, rgba(216, 173, 54, .17), transparent 28%), radial-gradient(ellipse at 73% 82%, rgba(70, 101, 76, .2), transparent 32%), linear-gradient(125deg, #25252a, #343a36 54%, #29292f);
+  background: url("../images/DT2-Boardgame.jpg") center 52% / cover no-repeat;
 }
 .offers-slide::after {
   position: absolute;
@@ -831,6 +873,7 @@ h1, h2, h3 { letter-spacing: -.015em; }
 .offers-tab:focus-visible { outline-color: #f1d174; }
 
 @media (max-width: 700px) {
+  .offers-section .section-head { margin-bottom: 1.25rem; }
   .offers-carousel { height: 620px; min-height: 0; }
   .offers-slide::after { background: linear-gradient(180deg, rgba(28, 28, 33, .18), rgba(28, 28, 33, .25) 28%, rgba(28, 28, 33, .76) 60%, rgba(28, 28, 33, .86)); }
   .offers-slide-copy { top: 43%; left: .8rem; width: calc(100% - 1.6rem); padding: .7rem .75rem; transform: translateY(-50%); }

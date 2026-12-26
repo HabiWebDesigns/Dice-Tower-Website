@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Dungeon Treasure Hunt</title>
+  <style>
+    :root {
+      --bg: #0d0916;
+      --panel: #1b1230;
+      --gold: #f4c44e;
+      --purple: #8a55d7;
+      --ink: #efe6ff
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0, #2a1a47, var(--bg) 65%);
+      background-color: var(--bg);
+      color: var(--ink);
+      font: 14px/1.5 "Courier New", monospace;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px
+    }
+
+    #hud,
+    #stage {
+      width: min(100%, 960px, calc((100vh - 110px)*1.54))
+    }
+
+    #hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold
+    }
+
+    #hearts {
+      color: #ff4d6d;
+      font-size: 20px;
+      letter-spacing: 2px
+    }
+
+    #score {
+      color: var(--gold)
+    }
+
+    button {
+      font: bold 14px "Courier New", monospace;
+      color: var(--ink);
+      background: var(--panel);
+      border: 2px solid var(--purple);
+      box-shadow: 0 3px 0 #0006;
+      padding: 6px 10px;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none
+    }
+
+    button:active,
+    button.on {
+      background: var(--purple)
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--gold)
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 320/208;
+      image-rendering: pixelated;
+      border: 3px solid #4b3575;
+      touch-action: none
+    }
+
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: #0b0713e8;
+      display: flex;
+      overflow: auto;
+      padding: 16px;
+      z-index: 5
+    }
+
+    #overlay[hidden] {
+      display: none
+    }
+
+    .box {
+      margin: auto;
+      max-width: 440px;
+      text-align: center;
+      background: var(--panel);
+      border: 4px solid var(--gold);
+      box-shadow: 0 0 0 4px #000, 0 0 40px #8a55d788;
+      padding: 18px
+    }
+
+    h1 {
+      color: var(--gold);
+      font-size: clamp(24px, 7vw, 38px);
+      line-height: 1.1;
+      text-shadow: 3px 3px 0 #5b2e91
+    }
+
+    #text {
+      margin: 12px 0;
+      text-align: left
+    }
+
+    .box button {
+      font-size: 18px;
+      margin: 4px;
+      border-color: var(--gold)
+    }
+
+    #pad {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    #dirs {
+      display: grid;
+      grid-template: repeat(3, 48px)/repeat(3, 56px);
+      gap: 3px
+    }
+
+    #pad button {
+      font-size: 22px
+    }
+
+    #atk {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%
+    }
+
+    @media (pointer:coarse),
+    (max-width:700px) {
+      #pad {
+        display: flex
+      }
+
+      #hud,
+      #stage {
+        width: min(100%, 960px, calc((100vh - 280px)*1.54))
+      }
+    }
+
+    @media (pointer:coarse) and (orientation:landscape) {
+
+      #hud,
+      #stage {
+        width: min(56vw, calc((100vh - 70px)*1.54))
+      }
+
+      #pad {
+        position: fixed;
+        bottom: 8px;
+        left: 6px;
+        right: 6px;
+        width: auto;
+        max-width: none;
+        pointer-events: none
+      }
+
+      #pad>* {
+        pointer-events: auto
+      }
+
+      #dirs {
+        grid-template: repeat(3, 44px)/repeat(3, 44px)
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="hud">
+    <span id="hearts"></span><span id="score"></span><span id="level"></span>
+    <span><button id="pauseBtn">Pause</button> <button id="restartBtn">Restart</button> <button id="muteBtn">Sound
+        on</button></span>
+  </div>
+  <div id="stage"><canvas id="game" width="320" height="208"></canvas></div>
+  <div id="pad">
+    <div id="dirs">
+      <button data-k="up" style="grid-area:1/2" aria-label="Up">▲</button>
+      <button data-k="left" style="grid-area:2/1" aria-label="Left">◀</button>
+      <button data-k="right" style="grid-area:2/3" aria-label="Right">▶</button>
+      <button data-k="down" style="grid-area:3/2" aria-label="Down">▼</button>
+    </div>
+    <button id="atk" aria-label="Attack">⚔</button>
+  </div>
+  <div id="overlay">
+    <div class="box">
+      <h1 id="title"></h1>
+      <div id="text"></div><button id="mainBtn"></button><button id="altBtn"></button>
+    </div>
+  </div>
+  <script>
+    "use strict";
+    /* ===== CUSTOMIZE ===== */
+    const CONFIG = { hearts: 3, speed: 72, invulnerable: 1.6, points: { coin: 10, gem: 50, chest: 100, slime: 25, skeleton: 50 } };
+    /* # wall  t torch  P start  E exit  c coin  g gem  C chest  ^ spikes  s slime  k skeleton */
+    const LEVELS = [
+      {
+        name: "The Mossy Cellar", slime: 22, skel: 28, cycle: 2.8, up: 1, map: [
+          "####t########t######",
+          "#P....#.....c......#",
+          "#.....#..s.........#",
+          "#..c..#......####..#",
+          "#.....t...c..#g....#",
+          "#..####......#.....#",
+          "#......^.....#..C..#",
+          "#.c....^...........#",
+          "#.......t###...s...#",
+          "####....#.....c....#",
+          "#g......#..........#",
+          "#...c........#....E#",
+          "####################"]
+      },
+      {
+        name: "The Bone Halls", slime: 27, skel: 32, cycle: 2.5, up: 1.1, map: [
+          "###t######t#####t###",
+          "#P...#.......#..g..#",
+          "#....#..c.k..#.....#",
+          "#....#.......^..C..#",
+          "#..c.t###^####.....#",
+          "#..............##^##",
+          "###^##....s........#",
+          "#.....#......##t...#",
+          "#..C..#..c...#..c..#",
+          "#.....^......#.....#",
+          "#..s..#..k...^..s..#",
+          "#g....#......#....E#",
+          "####################"]
+      },
+      {
+        name: "The Purple Vault", slime: 31, skel: 38, cycle: 2.2, up: 1, map: [
+          "##t#####t####t####t#",
+          "#P..#....^...#...C.#",
+          "#...#..s.^.k.#..g..#",
+          "#.c.^....#...^.....#",
+          "#...#....#c..#..k..#",
+          "##^####t####^###^###",
+          "#....c.....s.....c.#",
+          "#..k....^^....k....#",
+          "###^#####t####^#####",
+          "#g....#.....#......#",
+          "#..C..^..s..^..s...#",
+          "#.....#..c..#.g.C.E#",
+          "####################"]
+      }];
+    /* ===== SPRITES: one character per pixel ===== */
+    const PAL = { o: "#140d1f", p: "#8a55d7", P: "#5b2e91", s: "#f2b98a", g: "#f4c44e", b: "#8b5a2b", B: "#5a3618", G: "#5ed16a", D: "#2c8a45", w: "#e9e4d4", W: "#a8a093", r: "#ff4d6d" };
+    function sprite(rows) { const c = document.createElement("canvas"); c.width = rows[0].length; c.height = rows.length; const x = c.getContext("2d"); rows.forEach((r, j) => [...r].forEach((ch, i) => { if (PAL[ch]) { x.fillStyle = PAL[ch]; x.fillRect(i, j, 1, 1) } })); return c }
+    const head = ["....oooo....", "...oppppo...", "..oppppppo..", "..oPssssPo..", "..oPsossoP..", "...ossssoo..", "..oppggppo..", ".osppppppso.", "..oPPggPPo..", "..oPPPPPPo.."];
+    const SPR = {
+      hero: [sprite([...head, "...oBo.oBo..", "...ooo.ooo.."]), sprite([...head, "..oBo...oBo.", "..ooo...ooo."])],
+      slime: [sprite(["............", "....oooo....", "..ooGGGGoo..", ".oGwGGGGGGo.", ".oGGoGGoGGo.", "oGGGoGGoGGGo", "oGGGGGGGGGGo", "oDDGGGGGGDDo", ".oooooooooo."]), sprite(["............", "............", "............", "...oooooo...", ".ooGwGGGGoo.", "oGGGoGGoGGGo", "oGGGoGGoGGGo", "oDDGGGGGGDDo", "oooooooooooo"])],
+      skeleton: [0, 1].map(f => sprite(["...oooooo...", "..owwwwwwo..", "..owrwwrwo..", "..owwwwwwo..", "...oWoWoo...", "..wwwwwwww..", ".w.oWwwWo.w.", ".w..wwww..w.", "....oWWo....", "....w..w....", f ? "...w....w..." : "....w..w....", f ? "..ww....ww.." : "...ww..ww..."])),
+      chest: sprite(["..oooooooooo..", ".obbbbbbbbbbo.", "obbbbbbbbbbbbo", "oggggggggggggo", "oBBBBBggBBBBBo", "obbbbbggbbbbbo", "obbbbbbbbbbbbo", "oBBBBBBBBBBBBo", ".oooooooooooo."]),
+      open: sprite([".oBBBBBBBBBBo.", ".oBBBBBBBBBBo.", "oooooooooooooo", "oggggggggggggo", "oooooooooooooo", "obbbbbggbbbbbo", "obbbbbbbbbbbbo", "oBBBBBBBBBBBBo", ".oooooooooooo."])
+    };
+    /* ===== STATE ===== */
+    const $ = id => document.getElementById(id), cv = $("game"), ctx = cv.getContext("2d"), T = 16, W = 320, H = 208;
+    const dark = document.createElement("canvas"); dark.width = W; dark.height = H; const dx = dark.getContext("2d");
+    let state = "menu", lvl = 0, score = 0, hp = 3, time = 0, L, player, enemies, items, torches, exit, parts = [], fade = 0, shake = 0, swapped = false;
+    const keys = { up: false, down: false, left: false, right: false };
+    /* ===== AUDIO ===== */
+    let ac, muted = false;
+    function beep(f, d = .08, type = "square", slide = 0, delay = 0) {
+      if (muted || !ac) return; const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+      g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d)
+    }
+    function initAudio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume() } catch (e) { } }
+    const jingle = n => n.forEach((f, i) => beep(f, .14, "square", 0, i * .1));
+    /* ===== LEVEL ===== */
+    function loadLevel(n) {
+      lvl = n; L = LEVELS[n]; enemies = []; items = []; torches = []; parts = [];
+      L.map.forEach((row, j) => [...row].forEach((ch, i) => {
+        const x = i * T + 8, y = j * T + 8;
+        if (ch === "P") player = { x, y, inv: 1, atk: 0, cd: 0, dir: { x: 0, y: 1 }, walk: 0, flip: false };
+        if (ch === "E") exit = { x, y };
+        if (ch === "t") torches.push({ x, y });
+        if ("cgC".includes(ch)) items.push({ x, y, type: ch === "c" ? "coin" : ch === "g" ? "gem" : "chest", got: false });
+        if (ch === "s" || ch === "k") { const skel = ch === "k"; enemies.push({ x, y, skel, hp: skel ? 2 : 1, speed: skel ? L.skel : L.slime, vx: 0, vy: 0, think: 0, hit: 0 }) }
+      }));
+      hud()
+    }
+    const tile = (x, y) => (L.map[Math.floor(y / T)] || "")[Math.floor(x / T)] || "#";
+    const solid = (x, y) => "#t".includes(tile(x, y));
+    const blocked = (x, y, r) => solid(x - r, y - r) || solid(x + r, y - r) || solid(x - r, y + r) || solid(x + r, y + r);
+    function move(e, mx, my, r) {
+      let hit = false;
+      if (mx) { if (!blocked(e.x + mx, e.y, r)) e.x += mx; else hit = true }
+      if (my) { if (!blocked(e.x, e.y + my, r)) e.y += my; else hit = true }
+      return hit
+    }
+    const spikesUp = (i, j) => (time + ((i + j) % 2) * (lvl === 2 ? .6 : 0)) % L.cycle < L.up;
+    const spikesWarn = (i, j) => (time + ((i + j) % 2) * (lvl === 2 ? .6 : 0)) % L.cycle > L.cycle - .4;
+    /* ===== ACTIONS ===== */
+    function burst(x, y, color, n) { for (let i = 0; i < n; i++) { const a = Math.random() * 7, s = 15 + Math.random() * 45; parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: .6, color }) } }
+    function popup(x, y, text) { parts.push({ x, y, vx: 0, vy: -18, life: .9, color: "#ffe27a", text }) }
+    function addScore(type, x, y) { score += CONFIG.points[type]; popup(x, y - 6, "+" + CONFIG.points[type]); hud() }
+    function hurt(sx, sy) {
+      if (player.inv > 0 || state !== "play") return;
+      hp--; player.inv = CONFIG.invulnerable; shake = .3; burst(player.x, player.y, "#ff4d6d", 14); beep(220, .25, "sawtooth", 60);
+      const a = Math.atan2(player.y - sy, player.x - sx); for (let i = 0; i < 8; i++)move(player, Math.cos(a), Math.sin(a), 4);
+      hud(); if (hp <= 0) { jingle([300, 240, 180, 120]); show("over") }
+    }
+    function attack() {
+      if (state !== "play" || player.cd > 0) return;
+      player.atk = .18; player.cd = .35; beep(500, .08, "triangle", 150);
+      const ax = player.x + player.dir.x * 11, ay = player.y + player.dir.y * 11;
+      enemies.forEach(e => {
+        if (Math.hypot(e.x - ax, e.y - ay) < 14) {
+          e.hp--; e.hit = .3; burst(e.x, e.y, e.skel ? "#e9e4d4" : "#5ed16a", 8);
+          for (let i = 0; i < 10; i++)move(e, player.dir.x, player.dir.y, 5);
+          if (e.hp <= 0) { addScore(e.skel ? "skeleton" : "slime", e.x, e.y); beep(160, .15, "square", 50) }
+        }
+      });
+      enemies = enemies.filter(e => e.hp > 0)
+    }
+    /* ===== UPDATE ===== */
+    function update(dt) {
+      time += dt; shake = Math.max(0, shake - dt);
+      parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt }); parts = parts.filter(p => p.life > 0);
+      if (state === "trans") {
+        fade += dt;
+        if (fade >= 1 && !swapped) { swapped = true; loadLevel(lvl + 1); hp = Math.min(CONFIG.hearts, hp + 1); hud() }
+        if (fade >= 2.2) { state = "play"; fade = 0 } return
+      }
+      if (state !== "play") return;
+      const p = player; p.inv -= dt; p.atk -= dt; p.cd -= dt;
+      let mx = keys.right - keys.left, my = keys.down - keys.up;
+      if (mx || my) {
+        const n = Math.hypot(mx, my), s = CONFIG.speed * dt / n; p.dir = { x: my ? 0 : mx, y: my }; p.walk += dt; if (mx) p.flip = mx < 0;
+        const ox = p.x, oy = p.y; move(p, mx * s, my * s, 4);
+        if (p.x === ox && p.y === oy && !(mx && my)) { /* slide around corners */
+          const cx = Math.floor(p.x / T) * T + 8, cy = Math.floor(p.y / T) * T + 8;
+          if (mx && !solid(cx + mx * T, cy)) move(p, 0, Math.sign(cy - p.y) * Math.min(s, Math.abs(cy - p.y)), 4);
+          if (my && !solid(cx, cy + my * T)) move(p, Math.sign(cx - p.x) * Math.min(s, Math.abs(cx - p.x)), 0, 4)
+        }
+      }
+      for (const e of enemies) {
+        e.think -= dt; e.hit -= dt;
+        const d = Math.hypot(p.x - e.x, p.y - e.y);
+        if (e.hit <= 0) {
+          if (e.skel && d < 64) { e.vx = (p.x - e.x) / (d || 1); e.vy = (p.y - e.y) / (d || 1) }
+          else if (e.think <= 0) { const v = [[1, 0], [-1, 0], [0, 1], [0, -1]][Math.random() * 4 | 0]; e.vx = v[0]; e.vy = v[1]; e.think = .8 + Math.random() * 1.4 }
+          if (move(e, e.vx * e.speed * dt, e.vy * e.speed * dt, 5)) e.think = 0
+        }
+        if (d < 10 && e.hit <= 0) hurt(e.x, e.y)
+      }
+      const i = Math.floor(p.x / T), j = Math.floor(p.y / T);
+      if (tile(p.x, p.y) === "^" && spikesUp(i, j)) hurt(p.x - p.dir.x, p.y - p.dir.y);
+      if (state !== "play") return;
+      for (const it of items) {
+        if (it.got || Math.hypot(p.x - it.x, p.y - it.y) > 11) continue;
+        it.got = true; addScore(it.type, it.x, it.y);
+        if (it.type === "coin") beep(990, .1, "square", 1500);
+        else if (it.type === "gem") { burst(it.x, it.y, "#c79bff", 18); jingle([880, 1175, 1568]) }
+        else { burst(it.x, it.y, "#f4c44e", 30); jingle([523, 659, 784, 1047]) }
+      }
+      if (Math.hypot(p.x - exit.x, p.y - exit.y) < 8) {
+        burst(exit.x, exit.y, "#c79bff", 30); jingle([392, 523, 659, 784]);
+        if (lvl < LEVELS.length - 1) { state = "trans"; fade = 0; swapped = false } else show("win")
+      }
+    }
+    /* ===== DRAW ===== */
+    function rect(x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h) }
+    function img(s, x, y, flip) { ctx.save(); ctx.translate(Math.round(x), Math.round(y)); if (flip) ctx.scale(-1, 1); ctx.drawImage(s, -s.width / 2 | 0, -s.height / 2 | 0); ctx.restore() }
+    function draw() {
+      ctx.save(); rect(0, 0, W, H, "#000");
+      if (shake > 0) ctx.translate(Math.random() * 4 - 2 | 0, Math.random() * 4 - 2 | 0);
+      L.map.forEach((row, j) => [...row].forEach((ch, i) => {
+        const x = i * T, y = j * T;
+        if (ch === "#" || ch === "t") { rect(x, y, T, T, "#2b2140"); for (let k = 0; k < 2; k++) { const off = (k + j) % 2 ? 4 : 11; rect(x, y + k * 8, T, 6, "#554570"); rect(x, y + k * 8, T, 1, "#75619a"); rect(x + off, y + k * 8, 1, 7, "#2b2140") } }
+        else { rect(x, y, T, T, (i + j) % 2 ? "#39323f" : "#3f3846"); rect(x, y, T, 1, "#2b2531"); rect(x, y, 1, T, "#2b2531"); if ((i * 7 + j * 13) % 11 === 0) { rect(x + 4, y + 9, 3, 1, "#282230"); rect(x + 10, y + 4, 2, 2, "#544b5c") } }
+        if (ch === "^") { const up = spikesUp(i, j), warn = spikesWarn(i, j); for (let a = 0; a < 2; a++)for (let b = 0; b < 2; b++) { const sx = x + 3 + a * 7, sy = y + 4 + b * 7; rect(sx, sy + 2, 4, 2, "#15101c"); if (up) { rect(sx + 1, sy - 3, 2, 6, "#cfd3e6"); rect(sx + 1, sy - 3, 1, 1, "#fff") } else if (warn) rect(sx + 1, sy, 2, 2, "#ff4d6d") } }
+      }));
+      torches.forEach((t, n) => { const f = Math.floor(time * 9 + n) % 3; rect(t.x - 1, t.y, 3, 6, "#8b5a2b"); rect(t.x - 3, t.y - 4 - f, 6, 4 + f, "#ff7a22"); rect(t.x - 1, t.y - 3 - (f + 1) % 3, 3, 4, "#ffe27a") });
+      for (let r = 9; r > 1; r -= 2) { ctx.strokeStyle = r % 4 === 1 ? "#e6d1ff" : "#8a55d7"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(exit.x, exit.y, r * .75, r, 0, time * 3 + r, time * 3 + r + 5); ctx.stroke() }
+      for (const it of items) {
+        const bob = Math.sin(time * 4 + it.x) * 1.5;
+        if (it.type === "chest") img(it.got ? SPR.open : SPR.chest, it.x, it.y);
+        else if (!it.got) {
+          if (it.type === "coin") { const w = 2 + Math.abs(Math.sin(time * 4 + it.x)) * 6 | 0; rect(it.x - w / 2, it.y - 4 + bob, w, 8, "#b77b16"); rect(it.x - w / 2 + 1, it.y - 3 + bob, Math.max(1, w - 2), 6, "#f4c44e") }
+          else { const y = it.y + bob;[[2, -5], [6, -3], [8, -1], [6, 1], [4, 3], [2, 5]].forEach(([w, o]) => rect(it.x - w / 2, y + o, w, 2, "#b06cff")); rect(it.x - 2, y - 2, 2, 2, "#fff") }
+        }
+      }
+      for (const e of enemies) img(SPR[e.skel ? "skeleton" : "slime"][Math.floor(time * 4 + e.speed) % 2], e.x, e.y - (e.hit > 0 ? 2 : 0), e.vx < 0);
+      const p = player;
+      if (p.inv <= 0 || Math.floor(time * 12) % 2) img(SPR.hero[Math.floor(p.walk * 8) % 2], p.x, p.y - 2, p.flip);
+      if (p.atk > 0) { const a = Math.atan2(p.dir.y, p.dir.x); ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(p.x, p.y, 13, a - 1.1, a + 1.1); ctx.stroke() }
+      /* lighting */
+      dx.globalCompositeOperation = "source-over"; dx.clearRect(0, 0, W, H); dx.fillStyle = "rgba(10,4,24,.72)"; dx.fillRect(0, 0, W, H); dx.globalCompositeOperation = "destination-out";
+      const light = (x, y, r) => { const g = dx.createRadialGradient(x, y, 2, x, y, r); g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)"); dx.fillStyle = g; dx.fillRect(x - r, y - r, r * 2, r * 2) };
+      light(p.x, p.y, 66); light(exit.x, exit.y, 34); torches.forEach((t, n) => light(t.x, t.y, 46 + Math.sin(time * 11 + n) * 3)); items.forEach(it => { if (!it.got) light(it.x, it.y, 17) }); enemies.forEach(e => light(e.x, e.y, 18));
+      ctx.drawImage(dark, 0, 0);
+      for (const q of parts) { if (q.text) { ctx.font = "bold 9px monospace"; ctx.textAlign = "center"; ctx.fillStyle = "#000"; ctx.fillText(q.text, q.x + 1, q.y + 1); ctx.fillStyle = q.color; ctx.fillText(q.text, q.x, q.y) } else rect(q.x, q.y, 2, 2, q.color) }
+      ctx.restore();
+      if (p.inv > CONFIG.invulnerable - .25 && hp < CONFIG.hearts) rect(0, 0, W, H, "rgba(255,30,70,.3)");
+      if (state === "trans") {
+        rect(0, 0, W, H, `rgba(8,4,16,${fade < 1 ? fade : Math.max(0, Math.min(1, (2.2 - fade) / .8))})`);
+        if (swapped) { ctx.textAlign = "center"; ctx.fillStyle = "#f4c44e"; ctx.font = "bold 14px monospace"; ctx.fillText("Level " + (lvl + 1), W / 2, H / 2 - 8); ctx.fillText(L.name, W / 2, H / 2 + 10) }
+      }
+    }
+    /* ===== UI ===== */
+    function hud() { $("hearts").textContent = "♥".repeat(Math.max(0, hp)) + "♡".repeat(CONFIG.hearts - Math.max(0, hp)); $("score").textContent = "Score " + score; $("level").textContent = "Level " + (lvl + 1) + "/" + LEVELS.length }
+    const help = "<p><b>Move:</b> WASD, arrow keys or the on-screen pad.<br><b>Attack:</b> Space or ⚔. <b>Pause:</b> P. <b>Mute:</b> M.</p><p>Gather coins (10), gems (50) and chests (100). Red dots warn that spikes are about to rise. Reach the purple portal to descend. You recover 1 heart on each new level.</p>";
+    function show(s) {
+      state = s; for (const k in keys) keys[k] = false;
+      const o = { menu: ["Dungeon Treasure Hunt", help, "Play"], paused: ["Paused", help, "Resume", "Main menu"], over: ["Game Over", "<p>The dungeon claimed you on level " + (lvl + 1) + ".<br>Score: " + score + "</p>", "Restart", "Main menu"], win: ["Victory!", "<p>You escaped all three dungeons with your treasure.<br>Final score: " + score + "<br>Hearts left: " + hp + "</p>", "Restart", "Main menu"] }[s];
+      $("title").textContent = o[0]; $("text").innerHTML = o[1]; $("mainBtn").textContent = o[2]; $("altBtn").textContent = o[3] || ""; $("altBtn").hidden = !o[3]; $("overlay").hidden = false
+    }
+    function hide() { $("overlay").hidden = true; state = "play"; if (document.activeElement) document.activeElement.blur() }
+    function start() { initAudio(); score = 0; hp = CONFIG.hearts; time = 0; fade = 0; shake = 0; loadLevel(0); hide(); jingle([262, 330, 392]) }
+    function togglePause() { if (state === "play") show("paused"); else if (state === "paused") hide() }
+    function mute() { muted = !muted; $("muteBtn").textContent = muted ? "Sound off" : "Sound on" }
+    $("mainBtn").onclick = () => state === "paused" ? hide() : start();
+    $("altBtn").onclick = () => { loadLevel(0); score = 0; hp = CONFIG.hearts; hud(); show("menu") };
+    $("pauseBtn").onclick = e => { e.currentTarget.blur(); togglePause() };
+    $("restartBtn").onclick = e => { e.currentTarget.blur(); start() };
+    $("muteBtn").onclick = e => { e.currentTarget.blur(); initAudio(); mute() };
+    const MAP = { KeyW: "up", ArrowUp: "up", KeyS: "down", ArrowDown: "down", KeyA: "left", ArrowLeft: "left", KeyD: "right", ArrowRight: "right" };
+    addEventListener("keydown", e => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.code === "KeyP" || e.code === "Escape") { if (!e.repeat) togglePause(); return }
+      if (e.code === "KeyM") { if (!e.repeat) mute(); return }
+      if (state !== "play") return;
+      if (MAP[e.code]) { keys[MAP[e.code]] = true; e.preventDefault() }
+      if (e.code === "Space") { e.preventDefault(); attack() }
+    });
+    addEventListener("keyup", e => { if (MAP[e.code]) keys[MAP[e.code]] = false });
+    document.querySelectorAll("#dirs button").forEach(b => {
+      const set = v => { keys[b.dataset.k] = v; b.classList.toggle("on", v) };
+      b.addEventListener("pointerdown", e => { e.preventDefault(); initAudio(); set(true) });
+      ["pointerup", "pointercancel", "pointerleave", "lostpointercapture"].forEach(n => b.addEventListener(n, () => set(false)));
+      b.addEventListener("contextmenu", e => e.preventDefault())
+    });
+    $("atk").addEventListener("pointerdown", e => { e.preventDefault(); attack() });
+    const autoPause = () => { for (const k in keys) keys[k] = false; if (state === "play") show("paused") };
+    addEventListener("blur", autoPause); document.addEventListener("visibilitychange", () => { if (document.hidden) autoPause() });
+    /* ===== LOOP ===== */
+    let last = 0;
+    function loop(t) { const dt = Math.min(.033, (t - last) / 1000 || 0); last = t; if (state !== "paused") update(dt); draw(); requestAnimationFrame(loop) }
+    loadLevel(0); show("menu"); requestAnimationFrame(loop);
+  </script>
+</body>
+
+</html>
